@@ -26,53 +26,59 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
     if ($ADMIN->fulltree) {
-
         $default = '';
 
         // Staff only.
-        $setting = new admin_setting_configcheckbox('block_alerts/staffonly',
-            get_string('staffonly', 'block_alerts'), '', 0);
+        $setting = new admin_setting_configcheckbox(
+            'block_alerts/staffonly',
+            get_string('staffonly', 'block_alerts'),
+            '',
+            0
+        );
         $settings->add($setting);
 
         // Title.
-        $setting = new admin_setting_configtext('block_alerts/title',
+        $setting = new admin_setting_configtext(
+            'block_alerts/title',
             get_string('title', 'block_alerts'),
             '',
             $default,
-            PARAM_RAW,
+            PARAM_TEXT,
             '60'
         );
         $settings->add($setting);
 
         // Description.
-        $setting = new admin_setting_configtext('block_alerts/description',
+        $setting = new admin_setting_configtext(
+            'block_alerts/description',
             get_string('description', 'block_alerts'),
             get_string('description_help', 'block_alerts'),
             $default,
-            PARAM_RAW,
+            PARAM_TEXT,
             '60'
         );
         $settings->add($setting);
 
         // Link.
-        $setting = new admin_setting_configtext('block_alerts/link',
+        $setting = new admin_setting_configtext(
+            'block_alerts/link',
             get_string('link', 'block_alerts'),
             get_string('link_help', 'block_alerts'),
             $default,
-            PARAM_RAW,
+            PARAM_URL,
             '60'
         );
         $settings->add($setting);
 
         // Link text.
-        $setting = new admin_setting_configtext('block_alerts/linktext',
+        $setting = new admin_setting_configtext(
+            'block_alerts/linktext',
             get_string('linktext', 'block_alerts'),
             get_string('linktext_help', 'block_alerts'),
             $default,
-            PARAM_RAW,
+            PARAM_TEXT,
             '60'
         );
         $settings->add($setting);
-
     }
 }
