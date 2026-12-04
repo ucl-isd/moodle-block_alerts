@@ -22,7 +22,6 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_alerts_edit_form extends block_edit_form {
-
     /**
      * Edit form.
      *
@@ -40,7 +39,6 @@ class block_alerts_edit_form extends block_edit_form {
         // Link to config.
         $href = new moodle_url('/admin/settings.php?section=blocksettingalerts');
         $text = get_string('configurealerts', 'block_alerts');
-        $mform->addElement('html', '<p><a href="'.$href.'" >'.$text.'</a></p>');
+        $mform->addElement('html', '<p><a href="' . $href . '" >' . $text . '</a></p>');
     }
-
 }

@@ -22,7 +22,6 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_alerts extends block_base {
-
     /**
      * Initialises the block.
      *
@@ -95,7 +94,7 @@ class block_alerts extends block_base {
         $roles = $DB->get_fieldset('role', 'id', ['archetype' => 'editingteacher']);
 
         // Check if user has editingteacher role on any courses.
-        list($roles, $params) = $DB->get_in_or_equal($roles, SQL_PARAMS_NAMED);
+        [$roles, $params] = $DB->get_in_or_equal($roles, SQL_PARAMS_NAMED);
         $params['userid'] = $USER->id;
         $sql = "SELECT id
                 FROM {role_assignments}
@@ -120,10 +119,10 @@ class block_alerts extends block_base {
 
         // Get alert content.
         $alert = new stdClass();
-        $alert->title = get_config('block_alerts', 'title');
-        $alert->description = get_config('block_alerts', 'description');
-        $alert->link = get_config('block_alerts', 'link');
-        $alert->linktext = get_config('block_alerts', 'linktext');
+        $alert->title = format_string(get_config('block_alerts', 'title'));
+        $alert->description = format_text(get_config('block_alerts', 'description'), FORMAT_HTML);
+        $alert->link = clean_param(get_config('block_alerts', 'link'), PARAM_URL);
+        $alert->linktext = clean_param(get_config('block_alerts', 'linktext'), PARAM_TEXT);
 
         // Check alerts is populated.
         if ($alert->title) {
@@ -170,4 +169,3 @@ class block_alerts extends block_base {
         return true;
     }
 }
-
