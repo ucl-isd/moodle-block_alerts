@@ -27,19 +27,21 @@
     }
 }}
 
-<div role="alert" class="alert alert-info px-2 border-info d-flex align-items-center"
-  style="border: none; border-left: .3rem solid;" >
-    <!-- Alert icon. -->
-    <i class="fa-solid fa-triangle-exclamation fa-2xl text-primary ml-2"></i>
-    <!-- Alert content. -->
-    {{#alert}}
-    <div class="ml-3">
-        <strong>{{title}}</strong>
-        <div>{{description}}
-          {{#linktext}}
-          <a href="{{link}}" target="_blank">{{linktext}}</a>
-          {{/linktext}}
-        </div>
+<div role="alert" class="alert alert-info d-flex">
+    {{! Alert icon. }}
+    <div class="flex-shrink-0">
+      <i class="fa-solid fa-circle-info fa-xl text-primary"></i>
     </div>
+    {{! Alert content. }}
+    {{#alert}}
+      <div class="flex-grow-1 ms-3">
+          <div class="h6">{{title}}</div>
+          <div>{{description}}</div>
+          <div>
+            {{#linktext}}
+              <a href="{{link}}" target="_blank">{{.}}</a>
+            {{/linktext}}
+          </div>
+      </div>
     {{/alert}}
 </div>
